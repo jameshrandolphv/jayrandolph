@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.10.15
+- Mobile Games links Many Mini Moon Buggies on Google Play, so all three games now have both store rows
+
 ## 1.10.14
 - A Gameboy Games folder on the desktop, with LOST SCREENS.gba: it opens lostscreens.com, where the Game Boy Advance game plays in the browser
 

@@ -34,6 +34,6 @@ export const MOBILE_GAMES: readonly MobileGameDef[] = [
     name: 'Many Mini Moon Buggies',
     image: '/icons/games/many-mini-moon-buggies.png',
     ios: { url: 'https://apps.apple.com/us/app/many-mini-moon-buggies/id6829101751' },
-    android: {},
+    android: { url: 'https://play.google.com/store/apps/details?id=com.jayrandolph.manyminimoonbuggies' },
   },
 ];
