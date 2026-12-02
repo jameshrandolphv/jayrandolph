@@ -4,6 +4,29 @@
     <meta charset="utf-8" />
     <title>Jay Randolph</title>
     <base href="/" />
+    <!--
+      /get/<game> on a phone: open the App Store or Google Play straight away, before anything else loads.
+      Keep this table in step with MOBILE_GAMES and GET_SLUGS in src/app/os/mobile-games.ts (get-link.spec.ts checks it).
+      Anything else (a desktop, an unknown game) carries on into the site, whose get/:game route opens the game's folder.
+    -->
+    <script>
+      (function () {
+        var m = /^\/get\/([a-z-]+)\/?$/.exec(location.pathname);
+        if (!m) return;
+        var stores = {
+          'chaos-park': ['https://apps.apple.com/us/app/chaos-park/id6825083630', 'https://play.google.com/store/apps/details?id=com.jayrandolph.chaospark'],
+          'crash-crossing': ['https://apps.apple.com/us/app/crash-crossing/id6827704923', 'https://play.google.com/store/apps/details?id=com.jayrandolph.crashcrossing'],
+          'moon-buggies': ['https://apps.apple.com/us/app/many-mini-moon-buggies/id6829101751', 'https://play.google.com/store/apps/details?id=com.jayrandolph.manyminimoonbuggies'],
+        };
+        stores['many-mini-moon-buggies'] = stores['moon-buggies'];
+        var game = Object.prototype.hasOwnProperty.call(stores, m[1]) && stores[m[1]];
+        if (!game) return;
+        var ua = navigator.userAgent;
+        var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+        var url = ios ? game[0] : /Android/i.test(ua) ? game[1] : null;
+        if (url) location.replace(url);
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"

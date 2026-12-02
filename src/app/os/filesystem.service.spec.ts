@@ -78,7 +78,7 @@ describe('filesystem', () => {
     expect(mac?.kind === 'link' && mac.url).toBeUndefined();
   });
 
-  it('lists each mobile game as a folder of iOS and Android store rows, disabled until listed', () => {
+  it('lists each mobile game as a folder of iOS and Android store rows', () => {
     const games = resolvePath(root, ['mobile-games']);
     expect(games?.kind === 'folder' && games.children.map((c) => [c.kind, c.name])).toEqual([
       ['folder', 'Chaos Park'],
@@ -104,8 +104,7 @@ describe('filesystem', () => {
     const buggiesIos = resolvePath(root, ['mobile-games', 'many-mini-moon-buggies', 'many-mini-moon-buggies-ios']);
     expect(buggiesIos && hrefOf(buggiesIos)).toBe('https://apps.apple.com/us/app/many-mini-moon-buggies/id6829101751');
     const buggiesAndroid = resolvePath(root, ['mobile-games', 'many-mini-moon-buggies', 'many-mini-moon-buggies-android']);
-    expect(buggiesAndroid).toMatchObject({ kind: 'link' });
-    expect(buggiesAndroid?.kind === 'link' && buggiesAndroid.url).toBeUndefined();
+    expect(buggiesAndroid && hrefOf(buggiesAndroid)).toBe('https://play.google.com/store/apps/details?id=com.jayrandolph.manyminimoonbuggies');
     const buggies = resolvePath(root, ['mobile-games', 'many-mini-moon-buggies']);
     expect(buggies?.kind === 'folder' && buggies.children.map((c) => c.name)).toEqual([
       'Many Mini Moon Buggies (iOS)',

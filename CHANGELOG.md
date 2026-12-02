@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.16
+- Store links for promotions: jayrandolph.com/get/chaos-park, /get/crash-crossing and /get/moon-buggies open the game in the App Store on an iPhone or iPad and in Google Play on Android, straight away, before the rest of the site loads
+- On a computer (or any other device) the same links open the game's folder in Mobile Games, with both store rows
+- /get/many-mini-moon-buggies works too
+- The Mobile Games test expects Many Mini Moon Buggies' Google Play row (it still expected the greyed-out row from before 1.10.15)
+
 ## 1.10.15
 - Mobile Games links Many Mini Moon Buggies on Google Play, so all three games now have both store rows
 
