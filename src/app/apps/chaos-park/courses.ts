@@ -4,8 +4,29 @@
  * same rules; everything it changes is here, so the sim and the drawing read it rather than checking which course
  * this is.
  */
-export type CourseId = 'park' | 'waters' | 'canyon' | 'jungle' | 'mansion';
+export type CourseId =
+  | 'park'
+  | 'waters'
+  | 'canyon'
+  | 'jungle'
+  | 'mansion'
+  | 'pole'
+  | 'wonderland'
+  | 'parade'
+  | 'village'
+  | 'ski'
+  | 'miami';
+/** The original five, each unlocked by a score on the one before. */
 export const COURSE_IDS: readonly CourseId[] = ['park', 'waters', 'canyon', 'jungle', 'mansion'];
+/** The apps' Holiday Pack: six more, bought together and all open at once (see `unlocked`). */
+export const HOLIDAY_IDS: readonly CourseId[] = [
+  'pole',
+  'wonderland',
+  'parade',
+  'village',
+  'ski',
+  'miami',
+];
 
 /**
  * What the two patches (at `PATCH_SCORES` laps) are: slippery ground that slides whoever crosses it a lane, an
@@ -20,15 +41,17 @@ export type Obstacle = 'slip' | 'steer' | 'slime';
  *   but no life;
  * - tumbleweed: rolls across every lane at one spot, and whoever it touches is stunned (no life lost);
  * - sting / haunt: like the rat, a bee or a ghost goes for someone, who then swerves from lane to lane for
- *   `SWERVE_TICKS` (and a ghost speeds them up and slows them down too).
+ *   `SWERVE_TICKS` (and a ghost speeds them up and slows them down too);
+ * - paintball: someone in a car or on a bike fires a paintball at the nearest person within `PAINT_RANGE`, and
+ *   whoever it splats can't see where they're going, so swerves from lane to lane like a bee sting.
  */
-export type CourseEvent = 'none' | 'hook' | 'tumbleweed' | 'sting' | 'haunt';
+export type CourseEvent = 'none' | 'hook' | 'tumbleweed' | 'sting' | 'haunt' | 'paintball';
 
 /**
  * A stretch of the loop drawn under cover: an old train bridge across the canyon (where a coyote now and then drops
  * TNT, see `TNT_FROM_SCORE`), or a big vine across the road.
  */
-export type Cover = 'none' | 'trestle' | 'vine';
+export type Cover = 'none' | 'trestle' | 'vine' | 'ice';
 
 /**
  * The shape of a course's road:
@@ -39,7 +62,14 @@ export type Cover = 'none' | 'trestle' | 'vine';
  *   through the house that people on the inner lanes now and then take, and a winding graveyard road that everyone
  *   on the inside lane takes, coming back on behind where they left (see `SideRoad`).
  */
-export type Layout = 'loop' | 'switchback' | 'eight' | 'manor';
+/**
+ * The holiday courses have shapes of their own: `oval` a plain oval right round the edge of the screen; `rect` a
+ * rectangle round the edge; `winding` a switchback with every corner eased; `wedge` two avenues that draw together,
+ * like a triangle with its point cut off (a road can't turn in less); `zigzag` three runs side by side, off one end
+ * of the screen and back on at the other (see `zigzagTrack`).
+ */
+export type Layout =
+  'loop' | 'switchback' | 'eight' | 'manor' | 'oval' | 'rect' | 'winding' | 'wedge' | 'zigzag';
 
 export interface CourseSpec {
   id: CourseId;
@@ -110,6 +140,26 @@ export interface CourseSpec {
    * `BRONZE_SCORE`, `SILVER_SCORE` and `GOLD_SCORE`.
    */
   unlock: number;
+  /**
+   * On a course with a river crossing, whether it runs straight across the loop (see `straightRiver`) rather than
+   * winding into it: the Thanksgiving Parade's cross street.
+   */
+  straightCrossing?: boolean;
+  /** How many streets cross, on a course with a straight crossing: two are one street out and back (see `crossStreets`). */
+  crossStreets?: number;
+  /**
+   * Whether the slow walkers can't hold a line: a ski school's children, who slide a lane across every `DRIFT_EVERY`
+   * ticks, one way until they can go no further and then back.
+   */
+  drift?: boolean;
+  /**
+   * Whether drivers and bikers drive like maniacs: every `RECKLESS_EVERY` ticks from `RECKLESS_FROM_SCORE` laps, each
+   * one swerves a lane toward whoever is nearest ahead of it, within `RECKLESS_SIGHT`, in a lane beside its own.
+   */
+  reckless?: boolean;
+  /** How many cars may be in at once (one on every other course), and their arrival weight, times Chaos Park's. */
+  carsAtOnce?: number;
+  carWeight?: number;
 }
 
 export const COURSES: Readonly<Record<CourseId, CourseSpec>> = {
@@ -243,6 +293,177 @@ export const COURSES: Readonly<Record<CourseId, CourseSpec>> = {
     bikerPace: 1,
     unlock: 25,
   },
+  // The Holiday Pack. Each is made of the same parts as the five above, in its own mix: the North Pole's loop
+  // round Santa's workshop, with ice to slip on and a polar bear;
+  pole: {
+    id: 'pole',
+    name: 'North Pole',
+    lanes: 4,
+    laneW: 30,
+    layout: 'oval',
+    bend: 1.5,
+    river: false,
+    levelOffset: 1,
+    levelRate: 0.36,
+    slow: 0.05,
+    slowPair: 0.03,
+    predator: true,
+    obstacle: 'slip',
+    event: 'none',
+    cover: 'none',
+    paths: false,
+    rapids: false,
+    waves: false,
+    train: false,
+    slowCars: false,
+    wild: false,
+    riverCrossing: false,
+    bikerPace: 1,
+    unlock: 25,
+  },
+  // a winding path of ice, with stretches polished fast and gusts that push skaters a lane across;
+  wonderland: {
+    id: 'wonderland',
+    name: 'Winter Wonderland',
+    lanes: 4,
+    laneW: 30,
+    layout: 'winding',
+    bend: 3,
+    river: false,
+    levelOffset: 2,
+    levelRate: 0.34,
+    slow: 0.05,
+    slowPair: 0.03,
+    predator: true,
+    obstacle: 'slip',
+    event: 'none',
+    cover: 'ice',
+    paths: false,
+    rapids: true,
+    waves: true,
+    train: false,
+    slowCars: false,
+    wild: false,
+    riverCrossing: false,
+    bikerPace: 1,
+    unlock: 25,
+  },
+  // the parade's avenues round the block, a cross street running straight through with traffic of its own, and a
+  // balloon that gets loose now and then;
+  parade: {
+    id: 'parade',
+    name: 'Thanksgiving Parade',
+    lanes: 5,
+    laneW: 24,
+    layout: 'wedge',
+    bend: 0.6,
+    river: false,
+    levelOffset: 3,
+    levelRate: 0.3,
+    slow: 0.06,
+    slowPair: 0.03,
+    predator: false,
+    obstacle: 'steer',
+    event: 'tumbleweed',
+    cover: 'none',
+    paths: false,
+    rapids: false,
+    waves: false,
+    train: false,
+    slowCars: false,
+    wild: false,
+    riverCrossing: true,
+    bikerPace: 1,
+    unlock: 25,
+    straightCrossing: true,
+    crossStreets: 2,
+  },
+  // a Christmas market round a square that people cut across;
+  village: {
+    id: 'village',
+    name: 'Winter Village',
+    lanes: 4,
+    laneW: 30,
+    layout: 'rect',
+    bend: 1,
+    river: false,
+    levelOffset: 3,
+    levelRate: 0.3,
+    slow: 0.07,
+    slowPair: 0.04,
+    predator: false,
+    obstacle: 'steer',
+    event: 'sting',
+    cover: 'none',
+    paths: true,
+    rapids: false,
+    waves: false,
+    train: false,
+    slowCars: true,
+    wild: false,
+    riverCrossing: false,
+    bikerPace: 1,
+    unlock: 25,
+  },
+  // and two ski runs, down one and up the other, with snowmobiles, a rolling snowball and a yeti.
+  ski: {
+    id: 'ski',
+    name: 'Ski Lodge',
+    lanes: 5,
+    laneW: 24,
+    layout: 'zigzag',
+    bend: 1.5,
+    river: false,
+    levelOffset: 5,
+    levelRate: 0.26,
+    slow: 0.14,
+    slowPair: 0,
+    predator: true,
+    obstacle: 'steer',
+    event: 'tumbleweed',
+    cover: 'none',
+    paths: false,
+    rapids: false,
+    waves: false,
+    train: false,
+    slowCars: true,
+    wild: false,
+    riverCrossing: false,
+    bikerPace: 1.1,
+    unlock: 25,
+    drift: true,
+  },
+  // And Miami Nights: a neon boulevard round an art-deco hotel, with sports cars and bikes driving like maniacs and
+  // firing paintballs at each other, neon speed strips, oil slicks and an alligator out of the canals.
+  miami: {
+    id: 'miami',
+    name: 'Miami Nights',
+    lanes: 5,
+    laneW: 24,
+    layout: 'oval',
+    bend: 1,
+    river: false,
+    levelOffset: 4,
+    levelRate: 0.28,
+    slow: 0.03,
+    slowPair: 0.02,
+    predator: true,
+    obstacle: 'slip',
+    event: 'paintball',
+    cover: 'none',
+    paths: false,
+    rapids: true,
+    waves: false,
+    train: false,
+    slowCars: false,
+    wild: false,
+    riverCrossing: false,
+    bikerPace: 1.15,
+    unlock: 25,
+    reckless: true,
+    carsAtOnce: 2,
+    carWeight: 2,
+  },
 };
 
 /** How much faster anyone in the rapids goes, and how long the rapids are. They span `RAPIDS_LANES` lanes side by side. */
@@ -363,8 +584,13 @@ export const previousCourse = (id: CourseId): CourseSpec | null => {
   return i > 0 ? COURSES[COURSE_IDS[i - 1]!] : null;
 };
 
-/** Whether a course is open, given the best score on each. */
-export const unlocked = (id: CourseId, best: (id: CourseId) => number): boolean => {
+/** Whether a course is open, given the best score on each and whether the Holiday Pack is owned. */
+export const unlocked = (
+  id: CourseId,
+  best: (id: CourseId) => number,
+  holidayPack = false,
+): boolean => {
+  if (HOLIDAY_IDS.includes(id)) return holidayPack;
   const before = previousCourse(id);
   return !before || best(before.id) >= before.unlock;
 };
