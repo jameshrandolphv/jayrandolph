@@ -135,6 +135,8 @@ describe('filesystem', () => {
       'Crash Crossing Support.txt',
       'Many Mini Moon Buggies Privacy Policy.txt',
       'Many Mini Moon Buggies Support.txt',
+      'Lost Screens Privacy Policy.txt',
+      'Lost Screens Support.txt',
       'Marketing.txt',
       'DO NOT OPEN.txt',
     ]);

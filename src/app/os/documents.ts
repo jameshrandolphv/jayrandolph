@@ -24,6 +24,8 @@ export const DOCUMENTS: readonly DocumentDef[] = [
   { id: 'crash-crossing-support.txt', name: 'Crash Crossing Support.txt', content: '', href: '/crash-crossing/support' },
   { id: 'many-mini-moon-buggies-privacy-policy.txt', name: 'Many Mini Moon Buggies Privacy Policy.txt', content: '', href: '/many-mini-moon-buggies/privacy' },
   { id: 'many-mini-moon-buggies-support.txt', name: 'Many Mini Moon Buggies Support.txt', content: '', href: '/many-mini-moon-buggies/support' },
+  { id: 'lost-screens-privacy-policy.txt', name: 'Lost Screens Privacy Policy.txt', content: '', href: '/lost-screens/privacy' },
+  { id: 'lost-screens-support.txt', name: 'Lost Screens Support.txt', content: '', href: '/lost-screens/support' },
   { id: 'marketing.txt', name: 'Marketing.txt', content: '', href: '/marketing' },
   { id: 'do-not-open.txt', name: 'DO NOT OPEN.txt', content: 'Why would you do that...' },
   { id: 'CHANGELOG.md', name: 'CHANGELOG.md', content: changelog.trimEnd(), hidden: true },
