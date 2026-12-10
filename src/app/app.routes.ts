@@ -35,6 +35,15 @@ export const routes: Routes = [
     path: 'many-mini-moon-buggies/support',
     loadComponent: () => import('./apps/many-mini-moon-buggies/info-pages').then((m) => m.ManyMiniMoonBuggiesSupport),
   },
+  // And for Lost Screens' apps (the game itself plays at lostscreens.com).
+  {
+    path: 'lost-screens/privacy',
+    loadComponent: () => import('./apps/lost-screens/info-pages').then((m) => m.LostScreensPrivacy),
+  },
+  {
+    path: 'lost-screens/support',
+    loadComponent: () => import('./apps/lost-screens/info-pages').then((m) => m.LostScreensSupport),
+  },
   // Store links for promotions: a phone goes straight to its store, anything else to the game's Mobile Games folder.
   { path: 'get/:game', loadComponent: () => import('./os/get-link').then((m) => m.GetLink), title: 'Jay Randolph' },
   // And who to contact about marketing.
